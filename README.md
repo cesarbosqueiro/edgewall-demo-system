@@ -29,3 +29,19 @@ exports/
 ```
 
 Estrutura: `summary` (total, error rate, RPM mediano, pico), `top_ips`, `top_endpoints` e `alerts` (DDoS / brute force / scraping com severidade e métricas). Esses dados são a base usada pelo agente para decisão.
+
+## Mitigação (mock nftables)
+
+A partir do snapshot, o agente pode bloquear os IPs maliciosos simulando o uso de `nftables`:
+
+```bash
+make demo-block       # DDoS + análise + mitigação automática
+make mitigate         # mitiga com base no último snapshot
+make blocklist        # lista IPs já no blocklist mock
+```
+
+A mitigação **não invoca** `nft` de verdade — ela:
+
+1. Imprime o comando `nft add element inet filter blocklist { ... }` que seria executado.
+2. Anexa cada IP em `data/nftables_blocklist.txt` (timestamp, IP, trigger, severidade, motivo).
+3. Gera `exports/mitigation_<label>_<ts>.json` + `mitigation_latest.json` com a ação completa para auditoria.
