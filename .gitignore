@@ -1,0 +1,12 @@
+.idea/
+CLAUDE.md
+
+data/access.log
+data/nftables_blocklist.txt
+data/.mitigation_actions.tmp
+exports/
+
+*.log
+*.tmp
+*.bak
+.DS_Store
